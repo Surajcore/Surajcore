@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet"
+          href="/static/style1.css">
+  </head>
+
+<body>
+
+<div class="container">
+
+    <h1>Welcome Back!</h1>
+    <p>Login to your account</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- Login Form -->
+    <form action="{{url_for('login')}}" method="POST">
+
+        <h2>Login</h2>
+
+        <input type="email"
+               name="email"
+               placeholder="Enter Email"
+               required>
+
+        <input type="password"
+               name="password"
+               placeholder="Enter Password"
+               required>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <hr>
+    <h3>OR</h3>
+
+    <!-- Registration Form -->
+    <form action="{{url_for('register')}}" method="POST">
+
+        <h2>Create Account</h2>
+
+        <input type="text"
+               name="username"
+               placeholder="Enter Username"
+               required>
+
+        <input type="email"
+               name="email"
+               placeholder="Enter Email"
+               required>
+
+        <input type="password"
+               name="password"
+               placeholder="Create Password"
+               minlength="6"
+               required>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

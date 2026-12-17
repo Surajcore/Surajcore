@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EcoHero Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f8f4;
+            color: #183b27;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            width: 230px;
+            background: white;
+            padding: 30px 20px;
+            border-right: 1px solid #e4eee5;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #078b49;
+            margin-bottom: 45px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 15px;
+            margin-bottom: 8px;
+            color: #607266;
+            text-decoration: none;
+            border-radius: 9px;
+        }
+
+        .sidebar a:hover {
+            background: #e7f6eb;
+            color: #078b49;
+        }
+
+        /* Main */
+
+        .main {
+            flex: 1;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+        }
+
+        .points {
+            background: #e2f5e7;
+            padding: 25px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .points h1 {
+            font-size: 42px;
+            color: #078b49;
+            margin-top: 8px;
+        }
+
+        .points a {
+            background: #078b49;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        /* Cards */
+
+        .section-title {
+            margin: 30px 0 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            text-decoration: none;
+            color: #183b27;
+            border: 1px solid #e7eee7;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            border-color: #078b49;
+            transform: translateY(-3px);
+        }
+
+        .card .icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: #89968c;
+            font-size: 13px;
+        }
+
+        /* Form */
+
+        .form-section {
+            background: white;
+            margin-top: 35px;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .form-section h2 {
+            margin-bottom: 20px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #dce7dd;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #078b49;
+        }
+
+        button {
+            background: #078b49;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #056d39;
+        }
+
+        /* Recent Activity */
+
+        .activity {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .activity-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #edf1ed;
+            font-size: 14px;
+        }
+
+        .activity-item small {
+            display: block;
+            color: #87948a;
+            margin-top: 5px;
+        }
+
+        .success {
+            background: #e4f6e9;
+            color: #08733d;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 850px) {
+            .sidebar {
+                width: 180px;
+            }
+
+            .main {
+                padding: 20px;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                padding: 9px;
+                font-size: 12px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .topbar h1 {
+                font-size: 21px;
+            }
+
+            .points {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">🌱 EcoHero</div>
+
+        <a href="#home">⌂ Overview</a>
+        <a href="#form">▣ Scan Waste</a>
+        <a href="#form">♻ Sell Waste</a>
+        <a href="#form">⚑ Report Garbage</a>
+        <a href="#form">▤ Smart Bin</a>
+        <a href="#rewards">🏆 Rewards</a>
+        <a href="#impact">▥ Impact Dashboard</a>
+
+    </aside>
+
+
+    <!-- Main Dashboard -->
+
+    <main class="main" id="home">
+
+        <div class="topbar">
+
+            <div>
+                <h1>Hello, Eco Hero 🌱</h1>
+                <p>Let's keep our city clean together.</p>
+            </div>
+
+            <span>📍 Kathmandu, Nepal</span>
+
+        </div>
+
+
+        <!-- Green Points -->
+
+        <section class="points">
+
+            <div>
+                <h3>🍃 Your Green Points</h3>
+                <h1>150</h1>
+                <p>Keep making a difference!</p>
+            </div>
+
+            <a href="#rewards">View Rewards →</a>
+
+        </section>
+
+
+        <!-- Actions -->
+
+        <h2 class="section-title">
+            What would you like to do?
+        </h2>
+
+        <section class="cards">
+
+            <a href="#form" class="card">
+                <div class="icon">▣</div>
+                <h3>Scan Waste</h3>
+                <p>Identify and sort waste.</p>
+            </a>
+
+            <a href="#form" class="card">
+                <div class="icon">♻</div>
+                <h3>Sell Waste</h3>
+                <p>Recycle your waste.</p>
+            </a>
+
+            <a href="#form" class="card">
+                <div class="icon">⚑</div>
+                <h3>Report Garbage</h3>
+                <p>Report dirty locations.</p>
+            </a>
+
+            <a href="#form" class="card">
+                <div class="icon">▤</div>
+                <h3>Smart Bin</h3>
+                <p>Check smart bins.</p>
+            </a>
+
+            <a href="#rewards" class="card">
+                <div class="icon">🏆</div>
+                <h3>Rewards</h3>
+                <p>Explore your rewards.</p>
+            </a>
+
+            <a href="#impact" class="card">
+                <div class="icon">📊</div>
+                <h3>Impact Dashboard</h3>
+                <p>Track your impact.</p>
+            </a>
+
+        </section>
+
+
+        <!-- Submission Form -->
+
+        <section class="form-section" id="form">
+
+            <h2>Submit Your Activity 🌿</h2>
+
+            <form method="POST" action="/">
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Your Name"
+                    required
+                >
+
+                <select name="action" required>
+                    <option value="">Select Action</option>
+                    <option value="Scan Waste">Scan Waste</option>
+                    <option value="Sell Waste">Sell Waste</option>
+                    <option value="Report Garbage">Report Garbage</option>
+                    <option value="Smart Bin">Smart Bin</option>
+                </select>
+
+                <select name="category">
+                    <option value="">Select Waste Category</option>
+                    <option value="Plastic">Plastic</option>
+                    <option value="Paper">Paper</option>
+                    <option value="Metal">Metal</option>
+                    <option value="Glass">Glass</option>
+                    <option value="Organic">Organic</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <input
+                    type="text"
+                    name="location"
+                    placeholder="Your Location"
+                >
+
+                <textarea
+                    name="details"
+                    rows="4"
+                    placeholder="Enter details about your activity"
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Submit Activity →
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Recent Activity -->
+
+        <section class="activity" id="impact">
+
+            <h2>Recent Activity</h2>
+
+            {% if records %}
+
+                {% for key, item in records.items() %}
+
+                    <div class="activity-item">
+
+                        <b>{{ item.name }}</b>
+
+                        <small>
+                            {{ item.action }} |
+                            {{ item.category }}
+                        </small>
+
+                        <small>
+                            {{ item.location }}
+                        </small>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>No activities submitted yet.</p>
+
+            {% endif %}
+
+        </section>
+
+
+        <section class="activity" id="rewards">
+
+            <h2>🏆 Clean City Challenge</h2>
+
+            <p>
+                Take small steps every day to make
+                your city cleaner.
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
